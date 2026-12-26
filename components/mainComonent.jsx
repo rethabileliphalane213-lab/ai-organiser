@@ -1,11 +1,36 @@
-
+import { useEffect,useState } from "react"
 
 function Main(){
+    const backendUrl=import.meta.env.VITE_BACKEND_URL
+    const [message,setMessage]=useState("")
+    useEffect(()=>{
+         async function sendDataToBackend(){
+        const response=await fetch(`${backendUrl}`,{
+            method:"post",
+            header:{
+                "content-type":"application/json"
+            },
+            body: JSON.stringify({
+                message:"hello Backend"
+            })
+        })
+        console.log("message sent")
+        const data=await response.json()
+        console.log(data)
+        if(!message.trim()){
+            setMessage("Backend didnt recive your text")
+            return
+        }
+         setMessage(data.message)
+            return
+       }
+       sendDataToBackend()
+    },[])
     return(
         <div>
             <h1>Hi im <span>Reter Bot</span> your AI Organiser</h1>
             <p>Paste anything and i'll summarise it for you</p>
-
+            {message}
             <div>
                 <div>
                     <label>Paste you text to summarise</label>
