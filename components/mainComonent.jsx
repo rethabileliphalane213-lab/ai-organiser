@@ -3,6 +3,7 @@ import { useEffect,useState } from "react"
 function Main(){
     const backendUrl=import.meta.env.VITE_BACKEND_URL
     const [message,setMessage]=useState("")
+  const [text,setText]=useState("")
     useEffect(()=>{
          async function sendDataToBackend(){
         const response=await fetch(`${backendUrl}`,{
@@ -27,6 +28,24 @@ function Main(){
        }
        sendDataToBackend()
     },[])
+  function textHandleChange(event){
+    setText(event.target.value)
+  }
+  async function sendSummary(){
+    try {
+      const response=await fetch(`${backendUrl}/summarise`,{
+        method:post,
+        header:{
+          "content-type":"application/json"
+        },
+        body:JSON.stringify({   text     })
+      })
+      const data=await response.json()
+      setMessage(data.message)
+    } catch (error) {
+      
+    }
+  }
     return(
         <div>
             <h1>Hi im <span>Reter Bot</span> your AI Organiser</h1>
@@ -35,7 +54,7 @@ function Main(){
             <div>
                 <div>
                     <label>Paste you text to summarise</label>
-                    <input type="text" />
+                    <input type="text" name="text" onChange={textHandleChange} />
                 </div>
                 <button>Summarise</button>
             </div>
