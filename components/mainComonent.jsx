@@ -8,7 +8,7 @@ function Main(){
          async function sendDataToBackend(){
         const response=await fetch(`${backendUrl}`,{
             method:"post",
-            header:{
+            headers:{
                 "content-type":"application/json"
             },
             body: JSON.stringify({
@@ -35,7 +35,7 @@ function Main(){
     try {
       const response=await fetch(`${backendUrl}/summarise`,{
         method:"post",
-        header:{
+        headers:{
           "content-type":"application/json"
         },
         body:JSON.stringify({   text     })
