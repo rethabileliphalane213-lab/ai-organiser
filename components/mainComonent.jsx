@@ -34,7 +34,7 @@ function Main(){
   async function sendSummary(){
     try {
       const response=await fetch(`${backendUrl}/summarise`,{
-        method:post,
+        method:"post",
         header:{
           "content-type":"application/json"
         },
