@@ -17,11 +17,12 @@ function Main(){
         console.log("message sent")
         const data=await response.json()
         console.log(data)
-        if(!message.trim()){
+        if(!data.message.trim()){
             setMessage("Backend didnt recive your text")
             return
         }
          setMessage(data.message)
+           console.log(message)
             return
        }
        sendDataToBackend()
