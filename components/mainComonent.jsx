@@ -43,7 +43,7 @@ function Main(){
       const data=await response.json()
       setMessage(data.message)
     } catch (error) {
-      
+      console.log("eror occured",error)
     }
   }
     return(
@@ -56,7 +56,7 @@ function Main(){
                     <label>Paste you text to summarise</label>
                     <input type="text" name="text" onChange={textHandleChange} />
                 </div>
-                <button>Summarise</button>
+                <button onClick={sendSummary}>Summarise</button>
             </div>
         </div>
     )
