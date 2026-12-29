@@ -1,35 +1,45 @@
 
+
 function Results({data}){
 
   return(
-    <div className="min-h-screen bg-[#111714] text-white px-6 py-12">
+    <div className="min-h-screen bg-[#F3F7FC] text-slate-800 px-6 py-12">
 
       <div className="max-w-5xl mx-auto">
 
         {/* Header */}
         <div className="mb-10">
-          <h1 className="text-4xl font-bold text-lime-400 mb-3">
+          <p className="text-blue-500 font-semibold mb-2">
+            RETER BOT / WORKSPACE
+          </p>
+
+          <h1 className="text-4xl font-bold text-slate-800 mb-3">
             Your organised workspace
           </h1>
-          <p className="text-gray-400">
+
+          <p className="text-slate-500">
             Here's a breakdown of your notes and action items.
           </p>
         </div>
 
         {/* Summary */}
-        <div className="bg-[#1B241F] border border-gray-700 rounded-2xl p-6 mb-8">
-          <h2 className="text-xl font-semibold text-lime-400 mb-3">
+        <div className="bg-white border border-blue-100 rounded-2xl p-6 mb-8 shadow-sm">
+          <h2 className="text-xl font-semibold text-blue-600 mb-3">
             AI Summary
           </h2>
-          <p className="text-gray-300 leading-relaxed">
+
+          <p className="text-slate-600 leading-relaxed">
             {data.summary}
           </p>
         </div>
 
         {/* Task heading */}
         <div className="mb-6">
-          <h2 className="text-2xl font-bold">Your tasks</h2>
-          <p className="text-gray-400 text-sm mt-1">
+          <h2 className="text-2xl font-bold text-slate-800">
+            Your tasks
+          </h2>
+
+          <p className="text-slate-500 text-sm mt-1">
             Action items extracted from your notes.
           </p>
         </div>
@@ -42,52 +52,54 @@ function Results({data}){
             return (
               <div
                 key={index}
-                className="bg-[#1B241F] border border-gray-700 rounded-xl p-6 hover:border-lime-400 transition duration-200"
+                className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-blue-300 transition duration-200"
               >
 
                 <div className="flex justify-between items-start gap-3 mb-5">
-                  <h3 className="text-lg font-semibold">
+                  <h3 className="text-lg font-semibold text-slate-800">
                     {d.task}
                   </h3>
 
-                  <span className={`text-xs font-semibold px-3 py-1 rounded-full ${
+                  <span className={`shrink-0 text-xs font-semibold px-3 py-1 rounded-full ${
                     d.priority === "high"
-                      ? "bg-red-500/20 text-red-400"
+                      ? "bg-red-100 text-red-600"
                       : d.priority === "medium"
-                      ? "bg-yellow-500/20 text-yellow-400"
-                      : "bg-green-500/20 text-green-400"
+                      ? "bg-amber-100 text-amber-700"
+                      : "bg-blue-100 text-blue-600"
                   }`}>
                     {d.priority || "Low"}
                   </span>
                 </div>
 
-                <div className="space-y-3 text-sm text-gray-300">
+                <div className="space-y-3 text-sm text-slate-600">
 
                   <p>
-                    <span className="text-gray-500">Owner:</span>{" "}
+                    <span className="text-slate-400">Owner:</span>{" "}
                     {d.owner || "No owner assigned"}
                   </p>
 
                   <p>
-                    <span className="text-gray-500">Due date:</span>{" "}
+                    <span className="text-slate-400">Due date:</span>{" "}
                     {d.dueDate || "No due date"}
                   </p>
 
                   <p>
-                    <span className="text-gray-500">Project:</span>{" "}
+                    <span className="text-slate-400">Project:</span>{" "}
                     {d.project || "No project assigned"}
                   </p>
 
                 </div>
 
-                <div className="border-t border-gray-700 mt-5 pt-4">
+                <div className="border-t border-slate-100 mt-5 pt-4">
+
                   <span className={`text-xs font-semibold px-3 py-1 rounded-full ${
                     d.status === "completed"
-                      ? "bg-green-500/20 text-green-400"
-                      : "bg-orange-500/20 text-orange-400"
+                      ? "bg-green-100 text-green-700"
+                      : "bg-blue-100 text-blue-600"
                   }`}>
                     {d.status || "Pending"}
                   </span>
+
                 </div>
 
               </div>
