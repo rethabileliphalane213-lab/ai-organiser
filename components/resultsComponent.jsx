@@ -6,20 +6,30 @@ function Results({data}){
   const [notification,setNotification]=useState("")
   
 async function saveData(){
-  try {
-     const response = await fetch(`${backendUrl}/save`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                   data:data
-                })
-            })
+  setNotification("")
 
-            const data = await response.json()
+  try {
+    const response = await fetch(`${backendUrl}/save`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        data: data
+      })
+    })
+
+    const result = await response.json()
+
+    if (!response.ok) {
+      throw new Error(result.message || "Failed to save tasks")
+    }
+
+    setNotification("Tasks saved successfully!")
+
   } catch (error) {
-    
+    console.log("Save error:", error)
+    setNotification("Could not save your tasks.")
   }
 }
   return(
@@ -127,7 +137,7 @@ async function saveData(){
           })}
 
         </div>
-        <button> Save Tasks</button>
+        <button onClick={saveData}> Save Tasks</button>
       </div>
     </div>
   )
