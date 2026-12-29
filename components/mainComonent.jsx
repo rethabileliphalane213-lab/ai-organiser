@@ -2,8 +2,9 @@ import { useEffect,useState } from "react"
 
 function Main(){
     const backendUrl=import.meta.env.VITE_BACKEND_URL
-    const [message,setMessage]=useState("")
+    const [msg,setMsg]=useState("")
   const [text,setText]=useState("")
+  const [isRequestSuccessfull,setIsRequestSuccesful]useState(false)
     useEffect(()=>{
          async function sendDataToBackend(){
         const response=await fetch(`${backendUrl}`,{
@@ -18,10 +19,7 @@ function Main(){
         console.log("message sent")
         const data=await response.json()
         console.log(data)
-        if(!data.message.trim()){
-            setMessage("Backend didnt recive your text")
-            return
-        }
+      
          setMessage(data.message)
            console.log(message)
             return
@@ -41,6 +39,8 @@ function Main(){
         body:JSON.stringify({   text     })
       })
       const data=await response.json()
+      if(data.succuess)
+      console.log("this is your summarised text:",data)
       setMessage(data.message)
     } catch (error) {
       console.log("eror occured",error)
