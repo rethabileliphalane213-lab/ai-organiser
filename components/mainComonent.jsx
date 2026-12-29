@@ -10,21 +10,23 @@ const [text, setText] = useState("")
 const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
   const [showResults,setShowResults]=useState(false)
   const [data,setData]=useState({})
+  const [taskData,setTaskData]=useState(false)
    useEffect(() => {
     async function sendDataToBackend() {
         try {
-            const response = await fetch(`${backendUrl}`, {
-                method: "POST",
+            const response = await fetch(`${backendUrl}/save`, {
+                method: "get",
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({
-                    message: "hello Backend"
-                })
+               
             })
 
             const data = await response.json()
-            console.log("Backend wake-up response:", data)
+          if (!response.ok) {
+  throw new Error("Failed to fetch saved tasks");
+}
+           setTaskData(data)
 
         } catch (error) {
             console.log("Backend wake-up failed:", error)
