@@ -67,7 +67,9 @@ if(showResults){
 }
     return(
         <div>
-            <h1>Hi im <span>Reter Bot</span> your AI Organiser</h1>
+            <h1 className="text-4xl font-bold text-lime-400">
+  Hi, I'm Reter Bot!
+</h1>
             <p>Paste anything and i'll summarise it for you</p>
             {msg}
             <div>
