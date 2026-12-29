@@ -66,58 +66,94 @@ if(showResults){
   return <Results data={data} />
 }
     
+
 return (
-  <div className="min-h-screen bg-[#111714] text-white flex flex-col items-center justify-center px-6 py-12">
+  <div className="min-h-screen bg-[#F3F7FC] text-slate-800 px-6 py-12">
 
-    <div className="w-full max-w-3xl">
+    <div className="max-w-4xl mx-auto">
 
-      <div className="text-center mb-10">
-        <h1 className="text-5xl font-bold text-lime-400 mb-4">
-          Hi, I'm Reter Bot!
+      {/* Header */}
+      <header className="flex items-center justify-between mb-20">
+        <h2 className="text-2xl font-bold text-blue-600">
+          Reter Bot
+        </h2>
+
+        <span className="bg-blue-100 text-blue-600 px-4 py-2 rounded-full text-sm font-medium">
+          AI Organiser
+        </span>
+      </header>
+
+      {/* Welcome section */}
+      <div className="text-center mb-12">
+
+        <div className="inline-block bg-blue-100 text-blue-600 px-4 py-2 rounded-full text-sm font-semibold mb-5">
+          Your notes, organised.
+        </div>
+
+        <h1 className="text-4xl md:text-5xl font-bold text-slate-800 mb-5">
+          Hi, I'm <span className="text-blue-500">Reter Bot!</span>
         </h1>
 
-        <p className="text-gray-400 text-lg">
-          Your personal AI organiser. Turn messy notes into organised tasks.
+        <p className="text-slate-500 text-lg max-w-2xl mx-auto leading-relaxed">
+          Turn your messy notes into clear summaries and actionable tasks.
+          Let AI handle the organisation so you can focus on getting things done.
         </p>
+
       </div>
 
-      {msg && (
-        <p className="text-red-400 text-center mb-4">
-          {msg}
-        </p>
-      )}
-
-      <div className="bg-[#1B241F] border border-gray-700 rounded-2xl p-6 shadow-xl">
+      {/* Input section */}
+      <div className="bg-white border border-blue-100 rounded-2xl p-6 md:p-8 shadow-lg shadow-blue-100/50">
 
         <div className="mb-6">
-          <label className="block text-gray-200 font-medium mb-3">
-            Paste your notes
-          </label>
+
+          <div className="flex items-center justify-between mb-3">
+            <label className="font-semibold text-slate-700">
+              Your notes
+            </label>
+
+            <span className="text-xs text-slate-400">
+              Paste your text below
+            </span>
+          </div>
 
           <textarea
             name="text"
+            value={text}
             onChange={textHandleChange}
             placeholder="Paste your meeting notes, ideas, reminders or project updates here..."
-            className="w-full min-h-64 bg-[#111714] border border-gray-700 rounded-xl p-4 text-white placeholder-gray-500 outline-none focus:border-lime-400 focus:ring-1 focus:ring-lime-400 resize-y"
+            className="w-full min-h-72 bg-[#F8FAFD] border border-slate-200 rounded-xl p-5 text-slate-700 placeholder-slate-400 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 resize-y transition duration-200"
           />
+
         </div>
 
+        {/* Error message */}
+        {msg && (
+          <p className="text-red-500 text-sm mb-4">
+            {msg}
+          </p>
+        )}
+
+        {/* Action button */}
         <button
           onClick={isRequestSuccessful ? () => setShowResults(true) : sendSummary}
-          className="w-full bg-lime-400 hover:bg-lime-300 text-[#111714] font-bold py-3 rounded-xl transition duration-200"
+          className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 rounded-xl shadow-md shadow-blue-200 transition duration-200"
         >
-          {isRequestSuccessful ? "Show Results" : "Organise my notes"}
+          {isRequestSuccessful ? "View organised results" : "Organise my notes"}
         </button>
 
       </div>
 
-      <p className="text-gray-500 text-sm text-center mt-6">
-        Powered by Reter Bot AI
-      </p>
+      {/* Footer */}
+      <footer className="text-center mt-10">
+        <p className="text-sm text-slate-400">
+          Powered by <span className="text-blue-500 font-semibold">Reter Bot AI</span>
+        </p>
+      </footer>
 
     </div>
   </div>
 )
+
 }
 
 export default  Main
