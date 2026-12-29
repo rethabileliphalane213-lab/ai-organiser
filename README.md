@@ -50,7 +50,7 @@ git clone YOUR_FRONTEND_REPOSITORY_URL
 ### 2. Navigate into the project directory
 
 ```bash
-cd YOUR_FRONTEND_FOLDER
+cd ai-organiser
 ```
 
 ### 3. Install dependencies
