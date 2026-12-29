@@ -36,6 +36,10 @@ const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
   }
   
 async function sendSummary() {
+  if(!text.trim()){
+    setMsg("Cannot organise empty text")
+    return
+  }
     try {
         const response = await fetch(`${backendUrl}/summarise`, {
             method: "POST",
@@ -72,7 +76,7 @@ return (
 
     <div className="max-w-4xl mx-auto">
 
-      {/* Header */}
+ 
       <header className="flex items-center justify-between mb-20">
         <h2 className="text-2xl font-bold text-blue-600">
           Reter Bot
@@ -83,7 +87,6 @@ return (
         </span>
       </header>
 
-      {/* Welcome section */}
       <div className="text-center mb-12">
 
         <div className="inline-block bg-blue-100 text-blue-600 px-4 py-2 rounded-full text-sm font-semibold mb-5">
@@ -101,7 +104,6 @@ return (
 
       </div>
 
-      {/* Input section */}
       <div className="bg-white border border-blue-100 rounded-2xl p-6 md:p-8 shadow-lg shadow-blue-100/50">
 
         <div className="mb-6">
@@ -126,14 +128,14 @@ return (
 
         </div>
 
-        {/* Error message */}
+      
         {msg && (
           <p className="text-red-500 text-sm mb-4">
             {msg}
           </p>
         )}
 
-        {/* Action button */}
+     
         <button
           onClick={isRequestSuccessful ? () => setShowResults(true) : sendSummary}
           className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 rounded-xl shadow-md shadow-blue-200 transition duration-200"
@@ -143,7 +145,7 @@ return (
 
       </div>
 
-      {/* Footer */}
+   
       <footer className="text-center mt-10">
         <p className="text-sm text-slate-400">
           Powered by <span className="text-blue-500 font-semibold">Reter Bot AI</span>
