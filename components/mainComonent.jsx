@@ -7,6 +7,7 @@ function Main(){
 const [text, setText] = useState("")
 const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
   const [showResults,setShowResults]=useState(false)
+  const [data,setData]=useState({})
    useEffect(() => {
     async function sendDataToBackend() {
         try {
@@ -52,7 +53,7 @@ async function sendSummary() {
 
         console.log("This is your summarised text:", data)
 
-        setMsg(data.message)
+        setData(data.message)
         setIsRequestSuccessful(true)
 
     } catch (error) {
@@ -62,7 +63,7 @@ async function sendSummary() {
     }
 }
 if(showResults){
-  return <Results />
+  return <Results data={data} />
 }
     return(
         <div>
