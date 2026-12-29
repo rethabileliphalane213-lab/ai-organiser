@@ -160,21 +160,7 @@ return (
   </div>
 )}
       
-        {msg && (
-          <p className="text-red-500 text-sm mb-4">
-            {msg}
-          </p>
-        )}
-
-     
-        <button
-          onClick={isRequestSuccessful ? () => setShowResults(true) : sendSummary}
-          className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 rounded-xl shadow-md shadow-blue-200 transition duration-200"
-        >
-          {isRequestSuccessful ? "View organised results" : "Organise my notes"}
-        </button>
-
-      </div>
+        
 
    
       <footer className="text-center mt-10">
