@@ -1,7 +1,27 @@
 
+import { useState } from "react"
 
 function Results({data}){
+    const backendUrl=import.meta.env.VITE_BACKEND_URL
+  const [notification,setNotification]=useState("")
+  
+async function saveData(){
+  try {
+     const response = await fetch(`${backendUrl}/save`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                   data:data
+                })
+            })
 
+            const data = await response.json()
+  } catch (error) {
+    
+  }
+}
   return(
     <div className="min-h-screen bg-[#F3F7FC] text-slate-800 px-6 py-12">
 
@@ -107,7 +127,7 @@ function Results({data}){
           })}
 
         </div>
-
+        <button> Save Tasks</button>
       </div>
     </div>
   )
