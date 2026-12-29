@@ -137,7 +137,10 @@ async function saveData(){
           })}
 
         </div>
-       <button onClick={saveData}>
+      <button
+  onClick={saveData}
+  className="mt-8 w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 rounded-xl shadow-md shadow-blue-200 transition duration-200"
+>
   Save Tasks
 </button>
 
