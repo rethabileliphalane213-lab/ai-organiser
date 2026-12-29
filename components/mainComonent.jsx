@@ -2,58 +2,69 @@ import { useEffect,useState } from "react"
 
 function Main(){
     const backendUrl=import.meta.env.VITE_BACKEND_URL
-    const [msg,setMsg]=useState("")
-  const [text,setText]=useState("")
-  const [isRequestSuccessfull,setIsRequestSuccesful]=useState(false)
-    useEffect(()=>{
-         async function sendDataToBackend(){
-        const response=await fetch(`${backendUrl}`,{
-            method:"post",
-            headers:{
-                "content-type":"application/json"
-            },
-            body: JSON.stringify({
-                message:"hello Backend"
+    const [msg, setMsg] = useState("")
+const [text, setText] = useState("")
+const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
+   useEffect(() => {
+    async function sendDataToBackend() {
+        try {
+            const response = await fetch(`${backendUrl}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: "hello Backend"
+                })
             })
-        })
-        console.log("message sent")
-        const data=await response.json()
-        console.log(data)
-      
-         setMessage(data.message)
-           console.log(message)
-            return
-       }
-       sendDataToBackend()
-    },[])
+
+            const data = await response.json()
+            console.log("Backend wake-up response:", data)
+
+        } catch (error) {
+            console.log("Backend wake-up failed:", error)
+        }
+    }
+
+    sendDataToBackend()
+}, [])
   function textHandleChange(event){
     setText(event.target.value)
   }
-  async function sendSummary(){
+  
+async function sendSummary() {
     try {
-      const response=await fetch(`${backendUrl}/summarise`,{
-        method:"post",
-        headers:{
-          "content-type":"application/json"
-        },
-        body:JSON.stringify({   text     })
-      })
-      const data=await response.json()
-      if(data.succuess){
-         console.log("this is your summarised text:",data)
-      setMessage(data.message)
-      }
-      return
-     
+        const response = await fetch(`${backendUrl}/summarise`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ text })
+        })
+
+        const data = await response.json()
+
+        if (!response.ok) {
+            throw new Error(data.error || "Request failed")
+        }
+
+        console.log("This is your summarised text:", data)
+
+        setMsg(data.message)
+        setIsRequestSuccessful(true)
+
     } catch (error) {
-      console.log("eror occured",error)
+        console.log("Error occurred:", error)
+        setIsRequestSuccessful(false)
+        setMsg("Something went wrong while summarising your notes.")
     }
-  }
+}
+
     return(
         <div>
             <h1>Hi im <span>Reter Bot</span> your AI Organiser</h1>
             <p>Paste anything and i'll summarise it for you</p>
-            {message}
+            {msg}
             <div>
                 <div>
                     <label>Paste you text to summarise</label>
