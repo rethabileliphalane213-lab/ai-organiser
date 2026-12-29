@@ -137,7 +137,15 @@ async function saveData(){
           })}
 
         </div>
-        <button onClick={saveData}> Save Tasks</button>
+       <button onClick={saveData}>
+  Save Tasks
+</button>
+
+{notification && (
+  <p className="text-blue-600 mt-3">
+    {notification}
+  </p>
+)}
       </div>
     </div>
   )
