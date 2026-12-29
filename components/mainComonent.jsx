@@ -1,7 +1,7 @@
 import { useEffect,useState } from "react"
 import Results from "./resultsComponent.jsx"
 import { RiseLoader } from "react-spinners";
-import Tasks from "./tasksComponent.jsx"
+import Tasks from "./tasksComonent.jsx"
 
 function Main(){
     const backendUrl=import.meta.env.VITE_BACKEND_URL
