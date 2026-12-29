@@ -4,7 +4,7 @@ function Main(){
     const backendUrl=import.meta.env.VITE_BACKEND_URL
     const [msg,setMsg]=useState("")
   const [text,setText]=useState("")
-  const [isRequestSuccessfull,setIsRequestSuccesful]useState(false)
+  const [isRequestSuccessfull,setIsRequestSuccesful]=useState(false)
     useEffect(()=>{
          async function sendDataToBackend(){
         const response=await fetch(`${backendUrl}`,{
