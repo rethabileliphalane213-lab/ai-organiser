@@ -1,7 +1,7 @@
 import { useEffect,useState } from "react"
 import Results from "./resultsComponent.jsx"
 import { RiseLoader } from "react-spinners";
-import Tasks from "./tasksComonent.jsx"
+import Tasks from "./tasksComponents.jsx"
 
 
 function Main(){
