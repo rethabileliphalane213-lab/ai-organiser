@@ -1,10 +1,12 @@
 import { useEffect,useState } from "react"
+import Results from "./resultsComponent.jsx"
 
 function Main(){
     const backendUrl=import.meta.env.VITE_BACKEND_URL
-    const [msg, setMsg] = useState("")
+    const [msg, setMsg] = useState({})
 const [text, setText] = useState("")
 const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
+  const [showResults,setShowResults]=useState(false)
    useEffect(() => {
     async function sendDataToBackend() {
         try {
@@ -59,7 +61,9 @@ async function sendSummary() {
         setMsg("Something went wrong while summarising your notes.")
     }
 }
-
+if(showResults){
+  return <Results />
+}
     return(
         <div>
             <h1>Hi im <span>Reter Bot</span> your AI Organiser</h1>
@@ -70,7 +74,7 @@ async function sendSummary() {
                     <label>Paste you text to summarise</label>
                     <input type="text" name="text" onChange={textHandleChange} />
                 </div>
-                <button onClick={sendSummary}>Summarise</button>
+                <button onClick={isRequestSuccessful?setShowResults(true):  sendSummary}>{isRequestSuccessful?"Show Results":"Summarise"}</button>
             </div>
         </div>
     )
