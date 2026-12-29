@@ -117,30 +117,48 @@ return (
 
       </div>
 
-    {loading?loadingStyle:  <div className="bg-white border border-blue-100 rounded-2xl p-6 md:p-8 shadow-lg shadow-blue-100/50">
+    {loading ? (
+  <div className="flex justify-center py-20">
+    {loadingStyle}
+  </div>
+) : (
+  <div className="bg-white border border-blue-100 rounded-2xl p-6 md:p-8 shadow-lg shadow-blue-100/50">
 
-        <div className="mb-6">
+    <div className="mb-6">
+      <div className="flex items-center justify-between mb-3">
+        <label className="font-semibold text-slate-700">
+          Your notes
+        </label>
 
-          <div className="flex items-center justify-between mb-3">
-            <label className="font-semibold text-slate-700">
-              Your notes
-            </label>
+        <span className="text-xs text-slate-400">
+          Paste your text below
+        </span>
+      </div>
 
-            <span className="text-xs text-slate-400">
-              Paste your text below
-            </span>
-          </div>
+      <textarea
+        name="text"
+        value={text}
+        onChange={textHandleChange}
+        placeholder="Paste your meeting notes, ideas, reminders or project updates here..."
+        className="w-full min-h-72 bg-[#F8FAFD] border border-slate-200 rounded-xl p-5 text-slate-700 placeholder-slate-400 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 resize-y transition duration-200"
+      />
+    </div>
 
-          <textarea
-            name="text"
-            value={text}
-            onChange={textHandleChange}
-            placeholder="Paste your meeting notes, ideas, reminders or project updates here..."
-            className="w-full min-h-72 bg-[#F8FAFD] border border-slate-200 rounded-xl p-5 text-slate-700 placeholder-slate-400 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 resize-y transition duration-200"
-          />
+    {msg && (
+      <p className="text-red-500 text-sm mb-4">
+        {msg}
+      </p>
+    )}
 
-        </div>
-}
+    <button
+      onClick={isRequestSuccessful ? () => setShowResults(true) : sendSummary}
+      className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 rounded-xl shadow-md shadow-blue-200 transition duration-200"
+    >
+      {isRequestSuccessful ? "View organised results" : "Organise my notes"}
+    </button>
+
+  </div>
+)}
       
         {msg && (
           <p className="text-red-500 text-sm mb-4">
