@@ -123,7 +123,7 @@ return (
           Turn your messy notes into clear summaries and actionable tasks.
           Let AI handle the organisation so you can focus on getting things done.
         </p>
-        <button onClick={()=>setShowAllTasks(true)}></button>
+        <button onClick={()=>setShowAllTasks(true)}>Show All organised data</button>
       </div>
 
     {loading ? (
