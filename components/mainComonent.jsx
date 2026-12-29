@@ -1,10 +1,12 @@
 import { useEffect,useState } from "react"
 import Results from "./resultsComponent.jsx"
+import { RiseLoader } from "react-spinners";
 
 function Main(){
     const backendUrl=import.meta.env.VITE_BACKEND_URL
     const [msg, setMsg] = useState("")
 const [text, setText] = useState("")
+  const[loading,setLoading]=useState(false)
 const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
   const [showResults,setShowResults]=useState(false)
   const [data,setData]=useState({})
@@ -40,6 +42,7 @@ async function sendSummary() {
     setMsg("Cannot organise empty text")
     return
   }
+  setLoading(true)
     try {
         const response = await fetch(`${backendUrl}/summarise`, {
             method: "POST",
@@ -64,8 +67,18 @@ async function sendSummary() {
         console.log("Error occurred:", error)
         setIsRequestSuccessful(false)
         setMsg("Something went wrong while summarising your notes.")
+    }finally{
+      setLoading(false)
     }
 }
+
+  const loadingStyle = 
+    <RiseLoader
+        color="#22d3ee"
+        loading={loading}
+        size={8}
+        aria-label="Loading Spinner"
+    />
 if(showResults){
   return <Results data={data} />
 }
@@ -104,7 +117,7 @@ return (
 
       </div>
 
-      <div className="bg-white border border-blue-100 rounded-2xl p-6 md:p-8 shadow-lg shadow-blue-100/50">
+    {loading?loadingStyle:  <div className="bg-white border border-blue-100 rounded-2xl p-6 md:p-8 shadow-lg shadow-blue-100/50">
 
         <div className="mb-6">
 
@@ -127,7 +140,7 @@ return (
           />
 
         </div>
-
+}
       
         {msg && (
           <p className="text-red-500 text-sm mb-4">
