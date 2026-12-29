@@ -122,9 +122,9 @@ return (
     {loadingStyle}
   </div>
 ) : (
-  <div className="bg-white border border-blue-100 rounded-2xl p-6 md:p-8 shadow-lg shadow-blue-100/50">
+    <div className="bg-white border border-blue-100 rounded-2xl p-6 md:p-8 shadow-lg shadow-blue-100/50">
 
-    <div className="mb-6">
+      {isRequestSuccessful?"":<div className="mb-6">
       <div className="flex items-center justify-between mb-3">
         <label className="font-semibold text-slate-700">
           Your notes
@@ -142,7 +142,7 @@ return (
         placeholder="Paste your meeting notes, ideas, reminders or project updates here..."
         className="w-full min-h-72 bg-[#F8FAFD] border border-slate-200 rounded-xl p-5 text-slate-700 placeholder-slate-400 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 resize-y transition duration-200"
       />
-    </div>
+    </div>}
 
     {msg && (
       <p className="text-red-500 text-sm mb-4">
