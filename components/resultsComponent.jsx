@@ -12,6 +12,8 @@ function Results({data}){
             <h3>{d.dueDate ? d.dueDate : "No due date"}</h3>
             <p>Priority: {d.priority ? d.priority : "Low"}</p>
             <p>{d.task}</p>
+            <p>Status:{d.status?d.status:"Pending"}</p>
+            <p>{d.project?`Project Name:${d.project}`:""}</p>
           </div>
         )
       })}
