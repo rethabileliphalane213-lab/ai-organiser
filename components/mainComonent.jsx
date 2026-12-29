@@ -39,9 +39,12 @@ function Main(){
         body:JSON.stringify({   text     })
       })
       const data=await response.json()
-      if(data.succuess)
-      console.log("this is your summarised text:",data)
+      if(data.succuess){
+         console.log("this is your summarised text:",data)
       setMessage(data.message)
+      }
+      return
+     
     } catch (error) {
       console.log("eror occured",error)
     }
