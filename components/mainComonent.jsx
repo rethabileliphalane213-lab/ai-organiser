@@ -1,6 +1,7 @@
 import { useEffect,useState } from "react"
 import Results from "./resultsComponent.jsx"
 import { RiseLoader } from "react-spinners";
+import Tasks from "./tasksComponent.jsx"
 
 function Main(){
     const backendUrl=import.meta.env.VITE_BACKEND_URL
@@ -11,6 +12,7 @@ const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
   const [showResults,setShowResults]=useState(false)
   const [data,setData]=useState({})
   const [taskData,setTaskData]=useState(false)
+  const [showAllTasks,setShowAllTasks]=useState(false)
    useEffect(() => {
     async function sendDataToBackend() {
         try {
@@ -39,6 +41,7 @@ const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
   function textHandleChange(event){
     setText(event.target.value)
   }
+  
   
 async function sendSummary() {
   if(!text.trim()){
@@ -85,7 +88,9 @@ async function sendSummary() {
 if(showResults){
   return <Results data={data} />
 }
-    
+    if(showAllTasks){
+      return < Tasks />
+    }
 
 return (
   <div className="min-h-screen bg-[#F3F7FC] text-slate-800 px-6 py-12">
@@ -117,7 +122,7 @@ return (
           Turn your messy notes into clear summaries and actionable tasks.
           Let AI handle the organisation so you can focus on getting things done.
         </p>
-
+        <button onClick={()=>setShowAllTasks(true)}></button>
       </div>
 
     {loading ? (
