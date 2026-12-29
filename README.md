@@ -6,7 +6,7 @@ This repository contains the frontend application, built with React and Vite. It
 
 ## Live Application
 
-[Open Reter Bot](https://ai-organiser-mu.vercel.app)
+https://ai-organiser-mu.vercel.app
 
 ## Backend Repository
 
