@@ -25,7 +25,7 @@ async function saveData(){
       throw new Error(result.message || "Failed to save tasks")
     }
 
-    setNotification("Tasks saved successfully!")
+    setNotification(result.message)
 
   } catch (error) {
     console.log("Save error:", error)
