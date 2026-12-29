@@ -3,7 +3,7 @@ import Results from "./resultsComponent.jsx"
 
 function Main(){
     const backendUrl=import.meta.env.VITE_BACKEND_URL
-    const [msg, setMsg] = useState({})
+    const [msg, setMsg] = useState("")
 const [text, setText] = useState("")
 const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
   const [showResults,setShowResults]=useState(false)
@@ -74,7 +74,9 @@ if(showResults){
                     <label>Paste you text to summarise</label>
                     <input type="text" name="text" onChange={textHandleChange} />
                 </div>
-                <button onClick={isRequestSuccessful?setShowResults(true):  sendSummary}>{isRequestSuccessful?"Show Results":"Summarise"}</button>
+               <button onClick={isRequestSuccessful ? () => setShowResults(true) : sendSummary}>
+    {isRequestSuccessful ? "Show Results" : "Summarise"}
+</button>
             </div>
         </div>
     )
