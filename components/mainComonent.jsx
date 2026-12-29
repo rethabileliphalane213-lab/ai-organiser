@@ -27,7 +27,7 @@ const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
   throw new Error("Failed to fetch saved tasks");
 }
            setTaskData(data.data)
-          console.log("saved data:",data.data)
+          console.log("saved data:",data)
 
         } catch (error) {
             console.log("Backend wake-up failed:", error)
