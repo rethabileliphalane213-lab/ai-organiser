@@ -155,7 +155,17 @@ return (
           Turn your messy notes into clear summaries and actionable tasks.
           Let AI handle the organisation so you can focus on getting things done.
         </p>
-        <button onClick={()=>setShowAllTasks(true)}>Show All organised data</button>
+        <button
+  onClick={() => setShowAllTasks(true)}
+  className="mt-6 inline-flex items-center gap-2 px-5 py-3
+  bg-white text-blue-600 border border-blue-200
+  rounded-xl font-semibold text-sm
+  shadow-sm hover:bg-blue-50 hover:border-blue-400
+  hover:shadow-md transition duration-200"
+>
+  <span>View All Organised Tasks</span>
+  <span className="text-lg">→</span>
+</button>
       </div>
 
     {loading ? (
