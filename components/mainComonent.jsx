@@ -39,6 +39,18 @@ const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
 
     sendDataToBackend()
 }, [])
+
+
+useEffect(() => {
+  if (!msg) return;
+
+  const timer = setTimeout(() => {
+    setMsg("");
+  }, 3000);
+
+  return () => clearTimeout(timer);
+}, [msg]);
+  
   function textHandleChange(event){
     setText(event.target.value)
   }
@@ -96,8 +108,28 @@ if(showResults){
 return (
   <div className="min-h-screen bg-[#F3F7FC] text-slate-800 px-6 py-12">
 
-    <div className="max-w-4xl mx-auto">
+   {msg && (
+  <div className="fixed top-5 right-5 z-50 w-[90%] max-w-sm">
+    <div className="flex items-center gap-3 bg-white border border-red-200 shadow-lg rounded-xl p-4">
 
+      <div className="shrink-0 bg-red-100 text-red-600 rounded-full p-2">
+        <span className="text-lg font-bold">!</span>
+      </div>
+
+      <p className="text-sm text-slate-700 flex-1">
+        {msg}
+      </p>
+
+      <button
+        onClick={() => setMsg("")}
+        className="text-slate-400 hover:text-slate-700 text-xl"
+      >
+        &times;
+      </button>
+
+    </div>
+  </div>
+)}
  
       <header className="flex items-center justify-between mb-20">
         <h2 className="text-2xl font-bold text-blue-600">
@@ -153,11 +185,7 @@ return (
       />
     </div>}
 
-    {msg && (
-      <p className="text-red-500 text-sm mb-4">
-        {msg}
-      </p>
-    )}
+    
 
     <button
       onClick={isRequestSuccessful ? () => setShowResults(true) : sendSummary}
