@@ -12,7 +12,7 @@ const [text, setText] = useState("")
 const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
   const [showResults,setShowResults]=useState(false)
   const [data,setData]=useState({})
-  const [taskData,setTaskData]=useState({})
+  const [taskData,setTaskData]=useState([]])
   const [showAllTasks,setShowAllTasks]=useState(false)
    useEffect(() => {
     async function sendDataToBackend() {
@@ -217,7 +217,7 @@ return (
       </footer>
 
     </div>
-  </div>
+ 
 )
 
 }
