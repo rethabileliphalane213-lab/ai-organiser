@@ -1,9 +1,18 @@
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 
 function Results({data}){
     const backendUrl=import.meta.env.VITE_BACKEND_URL
   const [notification,setNotification]=useState("")
+  useEffect(() => {
+  if (!notification) return;
+
+  const timer = setTimeout(() => {
+    setNotification("");
+  }, 3000);
+
+  return () => clearTimeout(timer);
+}, [notification]);
   
 async function saveData(){
   setNotification("")
@@ -34,6 +43,28 @@ async function saveData(){
 }
   return(
     <div className="min-h-screen bg-[#F3F7FC] text-slate-800 px-6 py-12">
+      {notification && (
+  <div className="fixed top-5 right-5 z-50 w-[90%] max-w-sm">
+    <div className="flex items-center gap-3 bg-white border border-green-200 shadow-lg rounded-xl p-4">
+
+      <div className="shrink-0 bg-green-100 text-green-600 rounded-full p-2">
+        <span className="text-lg font-bold">✓</span>
+      </div>
+
+      <p className="text-sm text-slate-700 flex-1">
+        {notification}
+      </p>
+
+      <button
+        onClick={() => setNotification("")}
+        className="text-slate-400 hover:text-slate-700 text-xl"
+      >
+        &times;
+      </button>
+
+    </div>
+  </div>
+)}
 
       <div className="max-w-5xl mx-auto">
 
@@ -144,11 +175,7 @@ async function saveData(){
   Save Tasks
 </button>
 
-{notification && (
-  <p className="text-blue-600 mt-3">
-    {notification}
-  </p>
-)}
+
       </div>
     </div>
   )
