@@ -28,12 +28,15 @@ const [isRequestSuccessful, setIsRequestSuccessful] = useState(false)
             const data = await response.json()
           if (!response.ok) {
   throw new Error("Failed to fetch saved tasks");
+            return
 }
            setTaskData(data.data)
-          console.log("saved data:",data)
+          setMsg(data.message)
+         
 
         } catch (error) {
             console.log("Backend wake-up failed:", error)
+           throw new Error("Failed to fetch saved tasks");
         }
     }
 
